@@ -271,7 +271,7 @@ main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 
 
 /* =========================================================
-   NOVO — v2: carrinho, checkout no site, PIX, admin, comanda
+   NOVO — v2: carrinho, checkout no site, pagamento na entrega, admin, comanda
    ========================================================= */
 :root{--grad2:linear-gradient(135deg,#d946ef,#7c3aed)}
 
@@ -911,7 +911,7 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
         <h2>Revise e <span class="grad-text">finalize</span></h2>
       </div>
     </div>
-    <p class="sub">Você finaliza tudo aqui dentro do site: dados de entrega, pagamento no PIX e confirmação. A mensagem do pedido vai direto para o WhatsApp da Toca — sem cadastro e sem fila.</p>
+    <p class="sub">Você finaliza tudo aqui dentro do site: dados de entrega, pagamento na entrega e confirmação. A mensagem do pedido vai direto para o WhatsApp da Toca — sem cadastro e sem fila.</p>
     <div class="corpo">
       <div class="revisao" id="revBox"></div>
     </div>
@@ -967,7 +967,7 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
     <button class="btn-final-big js-checkout" id="btnCheckoutDrawer" type="button" disabled>
       Finalizar pedido
     </button>
-    <p class="dica" style="text-align:center;margin:0">Entrega, pagamento e PIX na próxima etapa ✨</p>
+    <p class="dica" style="text-align:center;margin:0">Entrega e pagamento na próxima etapa ✨</p>
   </div>
 </aside>
 
@@ -1036,9 +1036,9 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
             <p>📡 Ainda não funciona? Veja se o <b>GPS do aparelho</b> está ligado (Ajustes → Localização) e, dentro de casa, fique perto da janela ou no Wi-Fi.</p>
           </div>
           <div class="geo-manual oculto" id="geoManual">
-            <p class="geo-manual-t">Sem GPS agora? <b>Escolha sua região manualmente</b> e faça seu pedido do mesmo jeito:</p>
+            <p class="geo-manual-t" id="geoManualT">Sem GPS agora? <b>Escolha sua região manualmente</b> e faça seu pedido do mesmo jeito:</p>
             <div class="chips geo-chips" id="geoRegioes"></div>
-            <small>As taxas conferem com a tabela da loja — no resumo aparece o aviso de taxa manual para a gente revisar o endereço antes de sair.</small>
+            <small>Taxas conferem com a tabela da loja — se marcar manualmente, o resumo mostra um aviso para a gente conferir o endereço antes de sair.</small>
           </div>
         </div>
         <div class="aviso oculto" id="avisoRet">🏪 Retirada no balcão — Toca do Açaí Expresso</div>
@@ -1047,7 +1047,7 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
           <label>Forma de pagamento</label>
           <div class="seg seg-3" role="radiogroup" aria-label="Forma de pagamento">
             <button type="button" data-pag="Pix" class="sel" aria-pressed="true">
-              <span class="em">⚡</span><span><b>Pix</b><small>Pague aqui no site</small></span>
+              <span class="em">⚡</span><span><b>Pix</b><small>Na entrega ou no WhatsApp</small></span>
             </button>
             <button type="button" data-pag="Cartão" aria-pressed="false">
               <span class="em">💳</span><span><b>Cartão</b><small>Na entrega</small></span>
@@ -1065,36 +1065,12 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
 
         <div class="modal-rodape">
           <button class="btn-p" id="btnVoltarModal" type="button">← Voltar</button>
-          <button class="btn-g" id="btnIrPagar" type="button">Ir para o pagamento ⚡</button>
+          <button class="btn-g" id="btnIrPagar" type="button">Enviar pedido ✅</button>
         </div>
       </div>
     </div>
 
-    <!-- etapa 2: PIX -->
-    <div id="ckPix" class="oculto">
-      <div class="modal-head">
-        <h3>Pagamento no PIX</h3>
-        <button class="fechar" id="fecharModal2" type="button" aria-label="Fechar">✕</button>
-      </div>
-      <div class="modal-corpo pix-box">
-        <p class="m-titulo">Pague com PIX e receba na hora</p>
-        <div class="pix-valor grad-text" id="pixValor">R$ 0,00</div>
-        <div class="pix-qr" id="pixQr"><img id="qrImg" alt="QR Code do PIX"></div>
-        <p class="pix-label">Chave PIX — escaneie o QR, copie a chave ou o código Pix copia e cola</p>
-        <div class="pix-copia">
-          <input type="text" id="pixCode" readonly aria-label="Chave PIX">
-          <button class="btn-copiar" id="btnCopiarPix" type="button">Chave 📋</button>
-          <button class="btn-copiar" id="btnCopiarPixFull" type="button">Código Pix 📋</button>
-        </div>
-        <p class="pix-comprovante">📲 <b>Depois de finalizar o pedido</b>, envie o comprovante deste PIX no WhatsApp da Toca 💜</p>
-        <div class="pix-status" id="pixStatus"><span class="spin"></span><span id="pixStatusTxt">Aguardando pagamento…</span></div>
-        <button class="btn-g" id="btnJaPaguei" type="button">Já fiz o pagamento ✓</button>
-        <p class="pix-info">O site confere automaticamente se o PIX caiu (quando a verificação automática estiver ligada). Confirmado o pagamento, seu pedido já vai para o WhatsApp da Toca com a verificação junto.</p>
-        <div class="modal-rodape">
-          <button class="btn-p" id="btnVoltarPix" type="button">← Voltar</button>
-        </div>
-      </div>
-    </div>
+    <!-- etapa 2: pagamento na entrega — o pedido vai direto para o WhatsApp -->
 
     <!-- etapa 3: confirmado -->
     <div id="ckDone" class="oculto">
@@ -1107,7 +1083,7 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
         <h4 id="doneTitulo">Pedido enviado com sucesso!</h4>
         <div class="num-pedido" id="doneNum">Pedido #0000</div>
         <p id="doneTxt">Abrindo o WhatsApp da Toca com o seu pedido já pronto — é só tocar em enviar lá no WhatsApp. A gente já recebeu a verificação do pagamento junto com o pedido.</p>
-        <p class="pix-comprovante" style="width:100%">📲 Lembra de enviar o <b>comprovante do PIX</b> no WhatsApp da Toca, junto com o pedido!</p>
+        <p class="pix-comprovante oculto" id="donePixAviso" style="width:100%">📲 Pagando no PIX? Envie o comprovante no WhatsApp da Toca junto com o pedido — ou pague na hora da entrega!</p>
         <div style="display:grid;gap:10px;width:100%">
           <button class="btn-g" id="btnAbrirWa" type="button">Abrir WhatsApp da Toca agora</button>
         </div>
@@ -1250,26 +1226,12 @@ body.dragging-menu{user-select:none;-webkit-user-select:none}
 
     <div class="admin-corpo" data-pane="pix">
       <div class="adm-card">
-        <div class="adm-card-t"><span class="ico">⚡</span><div><h4>Chave PIX</h4><small>gera o QR e o "copiar CPF" do cliente</small></div></div>
+        <div class="adm-card-t"><span class="ico">⚡</span><div><h4>Chave PIX</h4><small>a loja usa essa chave para receber o PIX na entrega ou no WhatsApp</small></div></div>
         <div class="adm-grid2">
           <div class="adm-campo"><label>Chave PIX (CPF, CNPJ, telefone, e-mail ou aleatória)</label><input id="aPixChave" type="text"></div>
           <div class="adm-campo"><label>Nome do recebedor (até 25 letras)</label><input id="aPixNome" type="text"></div>
           <div class="adm-campo"><label>Cidade do recebedor (até 15 letras)</label><input id="aPixCidade" type="text"></div>
-          <div class="adm-campo">
-            <label>Verificação automática de pagamento</label>
-            <select id="aPixModo"><option value="manual">Manual — cliente confirma no site</option><option value="auto">Automática — consulta API (beta)</option></select>
-          </div>
         </div>
-      </div>
-      <div class="adm-card">
-        <div class="adm-card-t"><span class="ico">🔎</span><div><h4>Verificação automática (beta)</h4><small>consulta uma API antes de confirmar</small></div></div>
-        <div class="adm-nota">🔎 O site consulta uma API de pagamentos (ex.: Mercado Pago) para saber se o PIX caiu antes de confirmar o pedido. Cole abaixo o endereço da consulta e o token. Atenção: em site estático o token fica visível no código da página — para produção completa, use um provedor com proxy. Enquanto isso, o modo manual pede que o cliente confirme e a conferência vai junto na mensagem do pedido.</div>
-        <div class="adm-campo"><label>URL da consulta (use {txid} e {valor} onde entrarem)</label><input id="aPixUrl" type="text" placeholder="https://api.mercadopago.com/v1/payments/search?external_reference={txid}"></div>
-        <div class="adm-grid2">
-          <div class="adm-campo"><label>Headers (JSON, ex: {"Authorization":"Bearer SEU_TOKEN"})</label><textarea id="aPixHeaders" rows="2"></textarea></div>
-          <div class="adm-campo"><label>Caminho do status (ex: response.0.status)</label><input id="aPixPath" type="text" placeholder="response.0.status"></div>
-        </div>
-        <div class="adm-campo"><label>Valores que significam "pago" (separados por vírgula)</label><input id="aPixAprov" type="text" placeholder="approved, PAID, CONCLUIDO, PAGO"></div>
       </div>
       <div class="adm-card">
         <div class="adm-card-t"><span class="ico">🖨️</span><div><h4>Robô de impressão</h4><small>Elgin i9 / similar — imprime o pedido no balcão</small></div></div>
@@ -3844,7 +3806,7 @@ const AC_IMG = {
 
 /* =========================================================
    TOCA DO AÇAÍ EXPRESSO — v2 (pedido finalizado no site)
-   carrinho com vários copos · PIX com verificação · admin+IA
+   carrinho com vários copos · pagamento na entrega · admin+IA
    ========================================================= */
 
 /* ---------- helpers ---------- */
@@ -4101,21 +4063,8 @@ function aplicaCor(){
   rs.setProperty('--border', rgba(c,.16));
 }
 
-/* =========================================================
-   PIX — payload BR Code (EMV) com CRC16-CCITT-FALSE
-   ========================================================= */
-function crc16(str){
-  let crc = 0xFFFF;
-  for (let i=0;i<str.length;i++){
-    crc ^= str.charCodeAt(i) << 8;
-    for (let j=0;j<8;j++){
-      crc = (crc & 0x8000) ? ((crc<<1) ^ 0x1021) : (crc<<1);
-      crc &= 0xFFFF;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4,'0');
-}
-const tlv = (id,v) => id + String(v.length).padStart(2,'0') + v;
+/* ---------- PIX — a chave fica configurada no admin; o pagamento é
+   na entrega ou combinado no WhatsApp (sem QR no site) ---------- */
 /* normaliza a chave para o formato exigido pelo BR Code — a chave do QR tem que ser
    EXATAMENTE igual à registrada no banco, senão todo app rejeita o pagamento */
 function normPixChave(v){
@@ -4128,44 +4077,6 @@ function normPixChave(v){
   if (d.length === 10 || (/^\(/.test(s) && d.length === 11)) return '+55' + d;  /* (92) 99999-9999 → +55… */
   if ((d.length === 12 || d.length === 13) && d.startsWith('55')) return '+' + d;  /* 55 + DDD + número → +55… */
   return s;                                                       /* chave aleatória (UUID): como registrada */
-}
-function pixPayload({chave, nome, cidade, valor, txid}){
-  const limpa = s => semAcento(String(s||'')).replace(/[^\x20-\x7E]/g,'').trim();
-  const k = normPixChave(limpa(chave));
-  const gui = tlv('00','BR.GOV.BCB.PIX') + tlv('01',k);
-  let p = tlv('00','01') + tlv('26',gui) + tlv('52','0000') + tlv('53','986');
-  if (valor > 0) p += tlv('54', Number(valor).toFixed(2));
-  p += tlv('58','BR') + tlv('59', limpa(nome).toUpperCase().slice(0,25) || 'RECEBEDOR')
-     + tlv('60', limpa(cidade).toUpperCase().slice(0,15) || 'CIDADE');
-  const tx = limpa(txid).replace(/[^A-Za-z0-9]/g,'').slice(0,25);
-  p += tlv('62', tlv('05', tx || '***'));
-  p += '6304';
-  return p + crc16(p);
-}
-/* desenha o QR do PIX AQUI DENTRO do site (canvas) — sem API externa que pode cair */
-function renderPixQr(payload){
-  try {
-    const qr = qrcode(0, 'M');
-    qr.addData(payload, 'Byte');
-    qr.make();
-    const borda = 4;                                  /* zona de silêncio padrão do QR */
-    const tot = qr.getModuleCount() + borda * 2;
-    const esc = Math.max(4, Math.floor(264 / tot));
-    const cv = document.createElement('canvas');
-    cv.width = cv.height = tot * esc;
-    const cx = cv.getContext('2d');
-    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height);
-    cx.fillStyle = '#111111';
-    for (let y = 0; y < qr.getModuleCount(); y++)
-      for (let x = 0; x < qr.getModuleCount(); x++)
-        if (qr.isDark(y, x)) cx.fillRect((x + borda) * esc, (y + borda) * esc, esc, esc);
-    $('#pixQr').innerHTML = '<img id="qrImg" alt="QR Code do PIX">';
-    $('#qrImg').src = cv.toDataURL('image/png');
-    return true;
-  } catch (e) {
-    $('#pixQr').innerHTML = '<div class="pix-info" style="display:flex;align-items:center;justify-content:center;height:100%;padding:18px">⚠️ Não consegui desenhar o QR — toque em <b>&nbsp;Código Pix&nbsp;</b> e pague pelo copia e cola 👇</div>';
-    return false;
-  }
 }
 
 /* ---------- estado do montador (um copo por vez) ---------- */
@@ -4563,10 +4474,10 @@ function abrirCheckout(){
   renderMLista();
   $('#mbg').classList.remove('oculto');
 }
-function fecharModal(){ $('#mbg').classList.add('oculto'); pararPolling(); }
+function fecharModal(){ $('#mbg').classList.add('oculto'); pararRefinamentoGps(); }
 function mostrarEtapa(q){
-  const ids = {form:'ckForm', pix:'ckPix', done:'ckDone'};
-  ['ckForm','ckPix','ckDone'].forEach(id => $('#'+id).classList.toggle('oculto', id !== ids[q]));
+  const ids = {form:'ckForm', done:'ckDone'};
+  ['ckForm','ckDone'].forEach(id => $('#'+id).classList.toggle('oculto', id !== ids[q]));
 }
 function renderMLista(){
   const L = cart.map(it => {
@@ -4785,7 +4696,6 @@ const modoApp = () => window.matchMedia('(display-mode: fullscreen)').matches
   }
 })();
 $('#fecharModal1').onclick = fecharModal;
-$('#fecharModal2').onclick = fecharModal;
 $('#fecharModal3').onclick = fecharModal;
 $('#mbg').addEventListener('click', e => { if (e.target === $('#mbg')) fecharModal(); });
 $('#btnVoltarModal').onclick = fecharModal;
@@ -4799,6 +4709,7 @@ function setEntrega(v){
   $('#cEnd').classList.toggle('oculto', !del);
   $('#cGeo').classList.toggle('oculto', !del);
   $('#avisoRet').classList.toggle('oculto', del);
+  pararRefinamentoGps();
   if (!del){ taxaEntrega = 0; entregaOrigem = ''; gpsCoords = null; entregaRegiaoNome = ''; entregaRegiao = ''; }
   const geoM = $('#geoManual'); if (geoM) geoM.classList.add('oculto');
   renderMLista();
@@ -4908,8 +4819,7 @@ function montaMsg(ord){
   if (ord.entrega === 'Delivery' && ord.cep) L.push('CEP: ' + semAcento(ord.cep));
   const pagTxt = ['PAGAMENTO: ' + semAcento(ord.pag || '').toUpperCase()];
   if (ord.pag === 'Pix'){
-    if (ord.pix && ord.pix.status === 'verificado') pagTxt.push(' (VERIFICADO NO SITE)');
-    else if (ord.pix && ord.pix.status === 'informado') pagTxt.push(' (CONFERIR COMPROVANTE)');
+    pagTxt.push(' NA ENTREGA (OU NO WHATSAPP)');
   } else {
     if (ord.troco) pagTxt.push(' - TROCO PARA ' + semAcento(ord.troco).toUpperCase());
     if ((ord.taxaMaquininha || 0) > 0) pagTxt.push(' (MAQUININHA + ' + fmt(ord.taxaMaquininha) + ')');
@@ -4917,9 +4827,10 @@ function montaMsg(ord){
   L.push(pagTxt.join(''));
   if (ord.entrega === 'Delivery'){
     L.push('ENTREGA: DELIVERY');
-    if (ord.taxaOrigem === 'gps' && ord.gps){
+    if (ord.gps){
       L.push('REGIAO: ' + semAcento(ord.taxaRegiao || '').toUpperCase() + ' - TAXA: ' + fmt(ord.taxa || 0));
-      L.push('LOCALIZACAO GPS: https://maps.google.com/?q=' + ord.gps.lat.toFixed(6) + ',' + ord.gps.lng.toFixed(6));
+      L.push('LOCALIZACAO GPS: https://maps.google.com/?q=' + ord.gps.lat.toFixed(6) + ',' + ord.gps.lng.toFixed(6)
+        + (ord.gps.precisao ? ' (PRECISAO ±' + Math.round(ord.gps.precisao) + ' M)' : ''));
     }
     if (ord.taxaOrigem === 'manual') L.push('[ATENCAO: TAXA MANUAL - CONFERIR ENDERECO]');
   } else {
@@ -4969,14 +4880,15 @@ function salvarPedido(ord, msg){
    TAXA DE ENTREGA — GPS + Geofencing (Turf.js), OBRIGATÓRIO
    Zona especial "Da Bola sentido Manaus" (polígono GeoJSON na
    config da loja). Sem GPS autorizado o pedido de entrega não
-   segue; com GPS, a localização ainda preenche rua/bairro/
-   cidade automaticamente (geocodificação reversa Nominatim).
+   segue; com GPS, a precisão é refinada automaticamente e a
+   localização preenche rua/bairro/cidade (geocodificação
+   reversa com Nominatim/OpenStreetMap + BigDataCloud).
    ========================================================= */
 let taxaEntrega = 0;            /* taxa atual em R$ */
 let entregaRegiao = '';         /* id: bola-manaus | urbana */
 let entregaRegiaoNome = '';     /* nome bonito p/ mensagem */
 let entregaOrigem = '';         /* gps | manual */
-let gpsCoords = null;           /* {lat, lng} */
+let gpsCoords = null;           /* {lat, lng, precisao (±m)} */
 
 const TAXA_CFG = () => CFG.entregaTaxa || {};
 
@@ -5033,10 +4945,24 @@ function mostrarGeoManual(mostrarAjuda){
   $('#geoRegioes').innerHTML = regioes.map(r =>
     `<button type="button" class="chip${entregaRegiao === r.id ? ' sel' : ''}" data-regiao="${r.id}" aria-pressed="${entregaRegiao === r.id}">${esc(r.nome)} · ${r.taxa > 0 ? fmt(r.taxa) : 'Grátis'}</button>`).join('');
   geoAjuda(!!mostrarAjuda);
+  const t = $('#geoManualT');
+  if (t) t.innerHTML = 'Sem GPS agora? <b>Escolha sua região manualmente</b> e faça seu pedido do mesmo jeito:';
   box.classList.remove('oculto');
 }
 function geoAjuda(mostrar){
   $('#geoAjuda').classList.toggle('oculto', !mostrar);
+}
+/* ---------- refinamento de precisão: o 1º fix pode variar ±2 km (torre de rede).
+   Ficamos de olho no GPS por alguns segundos e trocamos o ponto por um mais
+   preciso — região, taxa e link são recalculados na hora. ---------- */
+let gpsWatchId = null;
+let gpsRefinoTimer = null;
+function pararRefinamentoGps(){
+  if (gpsWatchId !== null){
+    try { navigator.geolocation.clearWatch(gpsWatchId); } catch(e){}
+    gpsWatchId = null;
+  }
+  if (gpsRefinoTimer){ clearTimeout(gpsRefinoTimer); gpsRefinoTimer = null; }
 }
 function calcularGps(tentativa){
   const btn = $('#btnGps');
@@ -5050,27 +4976,60 @@ function calcularGps(tentativa){
     mostrarGeoManual(false);
     return;
   }
+  pararRefinamentoGps();
   btn.disabled = true;
   btn.textContent = tentativa === 1 ? '⏳ Localizando…' : tentativa === 2 ? '⏳ Tentando pelo Wi-Fi/rede…' : '⏳ Última tentativa…';
   geoStatusMsg('Buscando sua localização…');
-  const pedir = () => navigator.geolocation.getCurrentPosition(pos => {
-    btn.disabled = false; btn.textContent = '📍 Localização autorizada ✓';
+  let precisaoAplicada = Infinity;
+  const aplicarFix = (pos, refinado) => {
+    const c = pos.coords;
+    const m = Math.max(1, Math.round(c.accuracy || 9999));
+    if (refinado && m >= precisaoAplicada) return;   /* veio pior que o atual: ignora */
+    precisaoAplicada = m;
+    btn.disabled = false;
+    btn.textContent = '📍 Localização autorizada ✓';
     geoAjuda(false);
-    const geoMx = $('#geoManual'); if (geoMx) geoMx.classList.add('oculto');
-    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+    const lat = c.latitude, lng = c.longitude;
     const dentro = zonaValida().some(ring => pontoNoPoligono([lng, lat], ring));
     const cfgT = TAXA_CFG();
     const taxa = dentro ? (cfgT.bolaManaus ?? 5) : (cfgT.urbana ?? 0);
     const nome = dentro ? (cfgT.nomeBolaManaus || 'Da Bola sentido Manaus')
                         : (cfgT.nomeUrbana || 'Área Urbana / Bairros Centrais');
     const link = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lng.toFixed(6);
-    aplicaTaxa(dentro ? 'bola-manaus' : 'urbana', nome, taxa, 'gps', {lat, lng});
-    geoStatusMsg(dentro
-      ? `📍 Região: <b>${esc(nome)}</b> — Taxa de entrega: <b>${fmt(taxa)}</b><br><a href="${link}" target="_blank" rel="noopener">📍 ${lat.toFixed(6)}, ${lng.toFixed(6)}</a>`
-      : `📍 Fora da zona especial — Região: <b>${esc(nome)}</b> · Taxa: <b>${fmt(taxa)}</b><br><a href="${link}" target="_blank" rel="noopener">📍 ${lat.toFixed(6)}, ${lng.toFixed(6)}</a>`, 'ok');
+    aplicaTaxa(dentro ? 'bola-manaus' : 'urbana', nome, taxa, 'gps', {lat, lng, precisao: m});
+    geoStatusMsg((dentro
+      ? `📍 Região: <b>${esc(nome)}</b> — Taxa de entrega: <b>${fmt(taxa)}</b>`
+      : `📍 Fora da zona especial — Região: <b>${esc(nome)}</b> · Taxa: <b>${fmt(taxa)}</b>`)
+      + `<br><a href="${link}" target="_blank" rel="noopener">📍 ${lat.toFixed(6)}, ${lng.toFixed(6)}</a> · 🎯 precisão ±${m} m`
+      + (m > 100 ? '<br>⚠️ Precisão baixa — <b>confira o endereço abaixo</b> antes de enviar, por favor 😊' : ''), 'ok');
     toast(dentro ? 'Zona especial Da Bola → Manaus: taxa ' + fmt(taxa) + ' 🛵' : 'Área urbana: entrega grátis 🎉');
     preencherEnderecoPorGps(lat, lng);
+    /* mantém as regiões à mão à vista: se o GPS marcou a zona errada, um toque corrige */
+    const geoMx = $('#geoManual');
+    if (geoMx && geoMx.classList.contains('oculto')){
+      mostrarGeoManual(false);
+      const t = $('#geoManualT');
+      if (t) t.innerHTML = '📍 Região detectada pelo GPS — <b>não bate? Toque na outra região</b> e a taxa ajusta na hora:';
+    }
+  };
+  const pedir = () => navigator.geolocation.getCurrentPosition(pos => {
+    aplicarFix(pos, false);
+    /* precisão ruim? fica de olho por alguns segundos e troca pelo fix mais preciso */
+    const m0 = (pos.coords && pos.coords.accuracy) || 9999;
+    if (m0 > 60){
+      gpsWatchId = navigator.geolocation.watchPosition(p2 => {
+        const m2 = (p2.coords && p2.coords.accuracy) || 9999;
+        if (m2 < Math.min(m0 * 0.6, 80)){
+          aplicarFix(p2, true);
+          if (m2 <= 60) pararRefinamentoGps();
+        }
+      }, () => {}, {enableHighAccuracy: true, timeout: 12000, maximumAge: 0});
+      gpsRefinoTimer = setTimeout(pararRefinamentoGps, 10000);
+      const gs = $('#geoStatus');
+      if (gs) gs.innerHTML += '<br>🎯 Melhorando a precisão do sinal…';
+    }
   }, err => {
+    pararRefinamentoGps();
     btn.disabled = false;
     if (err && err.code === 1){
       btn.textContent = '📍 Tentar novamente';
@@ -5094,6 +5053,7 @@ function calcularGps(tentativa){
       if (navigator.permissions && navigator.permissions.query){
         navigator.permissions.query({name:'geolocation'}).then(p => {
           if (p.state === 'denied'){
+            pararRefinamentoGps();
             btn.disabled = false; btn.textContent = '📍 Tentar novamente';
             geoStatusMsg('⚠️ A permissão de localização está <b>bloqueada</b> neste navegador — siga os passos abaixo 👇, ou escolha sua região manualmente.', 'erro');
             mostrarGeoManual(true);
@@ -5105,29 +5065,47 @@ function calcularGps(tentativa){
   }
   pedir();
 }
-/* localização → campos de endereço: geocodificação reversa (Nominatim/OpenStreetMap)
-   preenche rua, número, bairro e cidade — só campos vazios, nunca sobrescreve o que o cliente digitou */
+/* localização → campos de endereço: geocodificação reversa com DUAS fontes
+   (Nominatim/OpenStreetMap e, se cair, BigDataCloud — ambas grátis, sem chave).
+   Preenche rua, número, bairro e cidade — só campos vazios, nunca sobrescreve
+   o que o cliente digitou. Cada consulta tem 6s de limite. */
 async function preencherEnderecoPorGps(lat, lng){
   const campoVazio = (id, val) => { if (!$('#' + id).value.trim() && val) $('#' + id).value = val; };
+  if (!$('#fRua').value.trim()) endStatusMsg('📍 Preenchendo seu endereço pela localização…');
+  const comLimite = async (url) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 6000);
+    try { const r = await fetch(url, {signal: ctl.signal}); return await r.json(); }
+    finally { clearTimeout(t); }
+  };
+  let a = null;
   try {
-    endStatusMsg('📍 Preenchendo seu endereço pela localização…');
-    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&addressdetails=1&accept-language=pt-BR');
-    const j = await r.json();
-    const a = (j && j.address) || {};
-    campoVazio('fRua', a.road || a.pedestrian || '');
-    campoVazio('fNum', a.house_number || '');
-    campoVazio('fBairro', a.suburb || a.neighbourhood || a.quarter || '');
-    campoVazio('fCidade', (a.city || a.town || a.village || a.municipality || '') + (a.state ? '/' + a.state.slice(0,2).toUpperCase() : ''));
-    const faltam = [];
-    if (!$('#fRua').value.trim()) faltam.push('rua');
-    if (!$('#fNum').value.trim()) faltam.push('número');
-    if (!$('#fBairro').value.trim()) faltam.push('bairro');
-    endStatusMsg(faltam.length
-      ? '📍 Endereço preenchido pela localização — confirme <b>' + faltam.join('</b>, <b>') + '</b> 😊'
-      : '✅ Endereço preenchido pela sua localização — confira e envie 😊');
-  } catch(e){
-    endStatusMsg('⚠️ Não consegui preencher o endereço automático — digite os dados por favor.', 'erro');
+    const j = await comLimite('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&addressdetails=1&accept-language=pt-BR');
+    a = (j && j.address) || null;
+  } catch(e){ /* Nominatim fora → usa a segunda fonte */ }
+  if (!a || (!a.road && !a.city && !a.suburb)){
+    try {
+      const j2 = await comLimite('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=pt');
+      if (j2 && (j2.street || j2.locality || j2.city)){
+        a = {road: j2.street || '', suburb: j2.locality || '', city: j2.city || '', state: j2.principalSubdivision || ''};
+      }
+    } catch(e){}
   }
+  if (!a){
+    endStatusMsg('⚠️ Não consegui preencher o endereço automático — digite os dados por favor.', 'erro');
+    return;
+  }
+  campoVazio('fRua', a.road || a.pedestrian || '');
+  campoVazio('fNum', a.house_number || '');
+  campoVazio('fBairro', a.suburb || a.neighbourhood || a.quarter || '');
+  campoVazio('fCidade', (a.city || a.town || a.village || a.municipality || '') + (a.state ? '/' + String(a.state).slice(0,2).toUpperCase() : ''));
+  const faltam = [];
+  if (!$('#fRua').value.trim()) faltam.push('rua');
+  if (!$('#fNum').value.trim()) faltam.push('número');
+  if (!$('#fBairro').value.trim()) faltam.push('bairro');
+  endStatusMsg(faltam.length
+    ? '📍 Endereço preenchido pela localização — confirme <b>' + faltam.join('</b>, <b>') + '</b> 😊'
+    : '✅ Endereço preenchido pela sua localização — confira e envie 😊');
 }
 $('#btnGps').onclick = calcularGps;
 $('#geoRegioes').addEventListener('click', e => {
@@ -5137,7 +5115,8 @@ $('#geoRegioes').addEventListener('click', e => {
   const nome = id === 'urbana' ? (cfgT.nomeUrbana || 'Área Urbana / Bairros Centrais')
                                : (cfgT.nomeBolaManaus || 'Da Bola sentido Manaus');
   const taxa = id === 'urbana' ? (cfgT.urbana ?? 0) : (cfgT.bolaManaus ?? 5);
-  aplicaTaxa(id, nome, taxa, 'manual', null);
+  pararRefinamentoGps();
+  aplicaTaxa(id, nome, taxa, 'manual', gpsCoords);
   [...$('#geoRegioes').children].forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); });
   geoStatusMsg('✍️ Região marcada manualmente: <b>' + esc(nome) + '</b> — Taxa: <b>' + (taxa > 0 ? fmt(taxa) : 'Grátis') + '</b>. Pode seguir com o pedido — conferimos o endereço antes de sair 🛵', 'ok');
   toast('Região manual: ' + nome + ' ✅');
@@ -5163,101 +5142,10 @@ $('#btnIrPagar').onclick = () => {
     $('#cGeo').scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
-  if (pag === 'Pix'){ abrirEtapaPix(); }
-  else { concluirPedido({}); }
+  concluirPedido({});
 };
 
-/* =========================================================
-   ETAPA PIX — QR, copia-e-cola e verificação do pagamento
-   ========================================================= */
-let pixTxid = '';
-let pixPayloadAtual = '';
-let pollTimer = null;
-let pixVerificado = false;
 let finalizando = false;   // evita pedido duplicado (duplo clique)
-
-function abrirEtapaPix(){
-  const ord = pedidoAtual();
-  const valor = ord.total;
-  pixTxid = 'TOCA' + ord.num.replace('#','');
-  if (!CFG.pix.chave){
-    /* sem chave configurada — segue para confirmação com aviso honesto */
-    toast('⚠️ PIX da loja ainda não configurado no admin');
-    concluirPedido({ pix: {status:'pendente', valor, txid: pixTxid} });
-    return;
-  }
-  const payload = pixPayload({chave: CFG.pix.chave, nome: CFG.pix.recebedor, cidade: CFG.pix.cidade, valor, txid: pixTxid});
-  pixPayloadAtual = payload;
-  $('#pixValor').textContent = fmt(valor);
-  $('#pixCode').value = CFG.pix.chave;   /* o cliente copia só a chave — o botão Código Pix leva o copia-e-cola completo */
-  renderPixQr(payload);
-  setPixStatus('Aguardando pagamento…', false);
-  mostrarEtapa('pix');
-  iniciarVerificacao(valor);
-}
-$('#btnVoltarPix').onclick = () => { pararPolling(); mostrarEtapa('form'); };
-$('#btnCopiarPix').onclick = async () => {
-  const inp = $('#pixCode');
-  try { await navigator.clipboard.writeText(inp.value); toast('Chave PIX copiada! Cole no app do banco 💜'); }
-  catch(e){ inp.select(); document.execCommand('copy'); toast('Chave PIX copiada!'); }
-};
-$('#btnCopiarPixFull').onclick = async () => {
-  try { await navigator.clipboard.writeText(pixPayloadAtual); toast('Código Pix copia e cola copiado! Cole no campo PIX do app 💸'); }
-  catch(e){
-    const t = document.createElement('textarea');
-    t.value = pixPayloadAtual; document.body.appendChild(t); t.select();
-    document.execCommand('copy'); t.remove();
-    toast('Código Pix copia e cola copiado! 💸');
-  }
-};
-
-function setPixStatus(txt, ok){
-  const el = $('#pixStatus');
-  el.classList.toggle('ok', !!ok);
-  $('#pixStatusTxt').textContent = txt;
-}
-
-function iniciarVerificacao(valor){
-  pararPolling();
-  pixVerificado = false;
-  if (CFG.pix.modo !== 'auto' || !CFG.pix.api.url){
-    setPixStatus('Modo manual: pague e toque em “Já fiz o pagamento”', false);
-    return;
-  }
-  let tentativas = 0;
-  setPixStatus('Verificando pagamento automaticamente…', false);
-  pollTimer = setInterval(async () => {
-    tentativas++;
-    if (tentativas > 75){ pararPolling(); setPixStatus('Verificação automática esgotou — confirme manualmente abaixo', false); return; }
-    try {
-      const url = CFG.pix.api.url.replace('{txid}', encodeURIComponent(pixTxid)).replace('{valor}', valor.toFixed(2));
-      const headers = {};
-      try { Object.assign(headers, JSON.parse(CFG.pix.api.headers || '{}')); } catch(e){}
-      const r = await fetch(url, {headers});
-      const j = await r.json();
-      const val = CFG.pix.api.statusPath.split('.').reduce((o,k)=> o==null?o:o[k], j);
-      const aprovados = (CFG.pix.api.aprovados || 'approved, PAID, CONCLUIDO, PAGO').split(',').map(s=>s.trim().toLowerCase());
-      if (val != null && aprovados.includes(String(val).toLowerCase())){
-        pixVerificado = true;
-        pararPolling();
-        setPixStatus('✅ Pagamento confirmado! Verificamos o PIX no site', true);
-        toast('Pagamento PIX verificado ✅');
-        setTimeout(concluirPedido, 1200, { pix: {status:'verificado', valor, txid: pixTxid, pagoAs: agora()} });
-      }
-    } catch(e){
-      if (tentativas === 2) setPixStatus('Verificação automática indisponível — confirme manualmente', false);
-    }
-  }, 8000);
-}
-function pararPolling(){ if (pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
-
-$('#btnJaPaguei').onclick = () => {
-  if (pixVerificado) return;
-  const valor = pedidoAtual().total;
-  setPixStatus('Pagamento informado — conferindo comprovante…', true);
-  pararPolling();
-  setTimeout(concluirPedido, 700, { pix: {status:'informado', valor, txid: pixTxid} });
-};
 
 /* ---------- conclusão: pedido confirmado → WhatsApp da loja ---------- */
 function agora(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
@@ -5286,7 +5174,6 @@ function pedidoAtual(extra = {}){
 function concluirPedido(extra = {}){
   if (finalizando) return;   // um pedido por checkout
   finalizando = true;
-  pararPolling();
   const ord = pedidoAtual(extra);
   ord.pix = ord.pix || {status:'na entrega'};
   const msg = montaMsg(ord);
@@ -5298,19 +5185,17 @@ function concluirPedido(extra = {}){
   /* tela de confirmação dentro do site */
   $('#doneNum').textContent = `Pedido ${ord.num}`;
   const st = ord.pag === 'Pix'
-    ? (ord.pix.status === 'verificado'
-        ? `✅ PIX verificado no site: ${fmt(ord.pix.valor)} pago às ${ord.pix.pagoAs}`
-        : ord.pix.status === 'informado'
-          ? `✔ PIX informado pelo cliente (${fmt(ord.pix.valor)}) — a Toca confere o comprovante`
-          : 'Pagamento do PIX a combinar')
+    ? 'Pagamento no PIX na entrega — ou combinado no WhatsApp da Toca 💜'
     : `Pagamento em ${ord.pag.toLowerCase()} na entrega` + ((ord.taxaMaquininha || 0) > 0 ? ` (inclui taxa da maquininha de ${fmt(ord.taxaMaquininha)})` : '');
   $('#doneTxt').innerHTML = `${st}.<br>Abrindo o WhatsApp da Toca com o seu pedido já pronto — <b>é só tocar em enviar</b> lá no WhatsApp.`;
+  $('#donePixAviso').classList.toggle('oculto', ord.pag !== 'Pix');
   mostrarEtapa('done');
   $('#doneTitulo').textContent = 'Pedido confirmado no site!';
 
   /* carrinho limpo + montagem nova */
   cart = []; saveCart(); renderCart();
   selAcomp = []; selAd.clear(); calda = ''; sizeId = null; sabor = SABOR_PADRAO;
+  pararRefinamentoGps();
   taxaEntrega = 0; entregaRegiaoNome = ''; entregaRegiao = ''; entregaOrigem = ''; gpsCoords = null;
   const gs = $('#geoStatus'); gs.className = 'geo-status'; gs.innerHTML = '';
   const gb = $('#btnGps'); if (gb){ gb.disabled = false; gb.textContent = '📍 Autorizar minha localização'; }
@@ -5384,18 +5269,17 @@ function comandaTexto(ord){
   L.push('ENTREGA: ' + (ord.entrega||''));
   if (ord.endereco) L.push('END.: ' + ord.endereco);
   if (ord.cep) L.push('CEP: ' + ord.cep);
-  if (ord.entrega === 'Delivery' && ord.taxaOrigem === 'gps' && ord.gps){
-    L.push('GPS: https://maps.google.com/?q=' + ord.gps.lat.toFixed(6) + ',' + ord.gps.lng.toFixed(6));
-    L.push('REGIAO: ' + semAcento(ord.taxaRegiao||'').toUpperCase() + ' TAXA ' + fmt(ord.taxa||0));
-  } else if (ord.entrega === 'Delivery' && ord.taxaOrigem === 'manual'){
-    L.push('GPS NAO AUTORIZADO - MANUAL: ' + semAcento(ord.taxaRegiao||'').toUpperCase());
-    L.push('TAXA ENTREGA: ' + fmt(ord.taxa||0));
+  if (ord.entrega === 'Delivery'){
+    if (ord.gps){
+      L.push('GPS: https://maps.google.com/?q=' + ord.gps.lat.toFixed(6) + ',' + ord.gps.lng.toFixed(6)
+        + (ord.gps.precisao ? ' (±' + Math.round(ord.gps.precisao) + 'm)' : ''));
+      L.push('REGIAO: ' + semAcento(ord.taxaRegiao||'').toUpperCase() + ' TAXA ' + fmt(ord.taxa||0));
+    } else {
+      L.push('GPS NAO AUTORIZADO - MANUAL: ' + semAcento(ord.taxaRegiao||'').toUpperCase());
+      L.push('TAXA ENTREGA: ' + fmt(ord.taxa||0));
+    }
   }
   let pagTxt = 'PAG: ' + ord.pag;
-  if (ord.pag === 'Pix'){
-    pagTxt += ord.pix && ord.pix.status === 'verificado' ? ' VERIFICADO NO SITE ✅'
-            : ord.pix && ord.pix.status === 'informado' ? ' (conferir comprovante)' : '';
-  }
   if (ord.troco) pagTxt += ' TROCO P/ ' + ord.troco;
   L.push(pagTxt.slice(0, W));
   L.push(linha);
@@ -5805,11 +5689,6 @@ function fillPix(){
   $('#aPixChave').value = CFG.pix.chave || '';
   $('#aPixNome').value = CFG.pix.recebedor || '';
   $('#aPixCidade').value = CFG.pix.cidade || '';
-  $('#aPixModo').value = CFG.pix.modo || 'manual';
-  $('#aPixUrl').value = CFG.pix.api.url || '';
-  $('#aPixHeaders').value = CFG.pix.api.headers || '';
-  $('#aPixPath').value = CFG.pix.api.statusPath || '';
-  $('#aPixAprov').value = CFG.pix.api.aprovados || 'approved, PAID, CONCLUIDO, PAGO';
   $('#aGatilho').value = CFG.robot.gatilho || 'NOVO PEDIDO';
   $('#admGatilhoExemplo').textContent = CFG.robot.gatilho || 'NOVO PEDIDO';
 }
@@ -5817,11 +5696,6 @@ $('#btnSalvarPix').onclick = () => {
   CFG.pix.chave = $('#aPixChave').value.trim();
   CFG.pix.recebedor = $('#aPixNome').value.trim().toUpperCase();
   CFG.pix.cidade = $('#aPixCidade').value.trim().toUpperCase();
-  CFG.pix.modo = $('#aPixModo').value;
-  CFG.pix.api.url = $('#aPixUrl').value.trim();
-  CFG.pix.api.headers = $('#aPixHeaders').value.trim();
-  CFG.pix.api.statusPath = $('#aPixPath').value.trim();
-  CFG.pix.api.aprovados = $('#aPixAprov').value.trim();
   CFG.robot.gatilho = $('#aGatilho').value.trim() || 'NOVO PEDIDO';
   saveCfg();
   $('#admGatilhoExemplo').textContent = CFG.robot.gatilho;
@@ -6303,13 +6177,13 @@ async function publicarSite(){
     .forEach(id => { const el = clone.querySelector('#'+id); if (el) el.innerHTML = ''; });
   const com = clone.querySelector('#comanda'); if (com) com.textContent = '';
   const es = clone.querySelector('#endStatus'); if (es){ es.innerHTML = ''; es.className = 'end-status'; }
-  const tst = clone.querySelector('#pixQr'); if (tst) tst.innerHTML = '<img id="qrImg" alt="QR Code do PIX">';
+  const tst = clone.querySelector('#donePixAviso'); if (tst) tst.classList.add('oculto');
   /* limpa estado do usuário */
   clone.querySelectorAll('input, textarea').forEach(el => { if (el.type !== 'color') el.value = el.defaultValue || ''; });
   clone.querySelectorAll('.sel,.invalida,.excede,.show').forEach(el => el.classList.remove('sel','invalida','excede','show'));
   const sd = clone.querySelector('#segDel'); if (sd) sd.classList.add('sel');
   const sp = clone.querySelector('button[data-pag="Pix"]'); if (sp) sp.classList.add('sel');
-  ['drawer','scrim','mbg','ckPix','ckDone','abg','adminLogin','adminSetup','adminPanel','cTroco','avisoRet','cEnd','geoFallback','hStatus','faixaFechada']
+  ['drawer','scrim','mbg','ckDone','abg','adminLogin','adminSetup','adminPanel','cTroco','avisoRet','cEnd','geoFallback','hStatus','faixaFechada']
     .forEach(id => { const el = clone.querySelector('#'+id); if (el) el.classList.add('oculto'); });
   const cb = clone.querySelector('#cartBadge'); if (cb) cb.classList.add('oculto');
   const ct = clone.querySelector('#topoBadge'); if (ct) ct.classList.add('oculto');
